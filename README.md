@@ -97,7 +97,7 @@ I also want more people to be able to create, including dancers with no studio, 
 | Lintang Wisesa | [MediaPipe in JavaScript](https://github.com/LintangWisesa/MediaPipe-in-JavaScript), credited inside the body tracking patch |
 | Google | MediaPipe body tracking technology |
 | Brian Eno and Peter Schmidt | Oblique Strategies (1975), the card deck that inspired the idea |
-| Claude AI (Anthropic) | Code for the web version, and help drafting this text |
+| Claude AI (Anthropic) | Code for the web version and Dance Cards, and help drafting this text |
 
 ### Music and sounds in the Max/MSP patch
 
