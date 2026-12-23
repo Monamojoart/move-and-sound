@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Move &amp; Sound — a studio in your pocket</title>
+<style>
+:root{--bg:#faf6f1;--fg:#1d1a22;--mut:#5f5968;--card:#fff;--ac:#b8420a;--ac2:#6d28d9;--bd:#ddd3c7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15121a;--fg:#f3eef8;--mut:#b0a8bc;--card:#201b28;--ac:#fb923c;--ac2:#a78bfa;--bd:#3a3345}}
+:root[data-theme="dark"]{--bg:#15121a;--fg:#f3eef8;--mut:#b0a8bc;--card:#201b28;--ac:#fb923c;--ac2:#a78bfa;--bd:#3a3345}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.7rem;margin:.2em 0}h2{font-size:1.1rem;margin:0 0 .6em}
+p.sub{color:var(--mut);margin:0 0 1em}
+section{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin:16px 0}
+button,select,input[type=text]{font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--bd);border-radius:12px;padding:10px 14px;min-height:44px}
+button{cursor:pointer;font-weight:600}button.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,#pad:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+label{display:flex;gap:6px;align-items:center}
+#card{border-radius:14px;padding:22px;min-height:150px;border:2px dashed var(--ac)}
+#cat{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);font-weight:700}
+#ctext{font-size:1.5rem;line-height:1.35;margin:.3em 0}
+#cvar{color:var(--mut);font-style:italic}
+#pad{height:200px;border-radius:14px;border:2px solid var(--bd);touch-action:none;display:grid;grid-template-columns:repeat(14,1fr);overflow:hidden;background:var(--bg)}
+#pad div{border-right:1px solid var(--bd);transition:background .25s}#pad div.on{background:var(--ac2);opacity:.6}
+.cam{position:relative;width:100%;max-width:480px;aspect-ratio:4/3;background:#000;border-radius:14px;overflow:hidden;display:none}
+.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1);object-fit:cover}
+#timer{font-size:2rem;font-variant-numeric:tabular-nums;font-weight:700;min-width:4ch}
+small{color:var(--mut)}kbd{border:1px solid var(--bd);border-radius:6px;padding:0 6px}
+</style></head><body><main>
+<h1>Move &amp; Sound</h1>
+<p class="sub">A free studio companion for dancers: a creative prompt, an instrument you play with your body, and a timer. No staff, studio or instrument needed. Works with a screen reader, keyboard, voice read-out, mouse, touch, webcam or MIDI keyboard.</p>
+
+<section aria-labelledby="h-card"><h2 id="h-card">1 · Prompt card</h2>
+<div id="card" aria-live="polite"><div id="cat">Ready</div><div id="ctext">Press “Draw a card” (or the space bar) to begin.</div><div id="cvar"></div><div id="cmode" style="margin-top:.4em;font-weight:600;color:var(--ac2)"></div></div>
+<div class="row"><button class="pri" id="draw">Draw a card</button><button id="read">Read aloud</button><button id="pal">Random sound palette</button></div>
+<div class="row"><label><input type="checkbox" id="auto"> Read cards aloud automatically</label><label><input type="checkbox" id="low"> Show seated / low-mobility version</label></div>
+<div class="row"><input type="text" id="mine" placeholder="Write your own card…" aria-label="Write your own card" size="30"><button id="add">Add to deck</button></div>
+<p id="palout" aria-live="polite"><small></small></p></section>
+
+<section aria-labelledby="h-snd"><h2 id="h-snd">2 · Your sound</h2>
+<div class="row"><label>Mode <select id="mode"><option value="bed">Bed: ongoing sound you shape</option><option value="inst">Instrument: your movement plays notes</option><option value="score">Score: sound plays on its own</option></select></label><button id="snd">Start sound</button><label><input type="checkbox" id="cardmode"> Let cards choose the mode</label></div>
+<p id="modeinfo" aria-live="polite"><small></small></p>
+<div class="row">
+<label>Scale <select id="scale"></select></label><label>Root <select id="root"></select></label><label>Sound <select id="inst"></select></label>
+<label>Volume <input type="range" id="vol" min="0" max="100" value="60"></label></div>
+<div id="pad" role="application" tabindex="0" aria-label="Sound pad. Left to right is low to high pitch, top to bottom is bright to dark. Or use keys A to semicolon."></div>
+<p><small>Play with: pointer or touch on the pad · keys <kbd>A</kbd>–<kbd>;</kbd> · a MIDI keyboard (e.g. MPK Mini) · your movement via webcam. <span id="last" aria-live="off"></span></small></p>
+<div class="row"><button id="midi">Connect MIDI keyboard</button><button id="camb">Play with movement (webcam)</button><label>Sensitivity <input type="range" id="sens" min="1" max="100" value="45"></label><label><input type="checkbox" id="desc"> Describe my movement aloud</label></div>
+<div class="cam" id="camwrap"><video id="vid" playsinline muted></video><canvas id="ov" width="320" height="240"></canvas></div>
+<p id="status" aria-live="polite"><small></small></p></section>
+
+<section aria-labelledby="h-t"><h2 id="h-t">3 · Timer</h2>
+<div class="row"><select id="dur" aria-label="Duration"><option value="60">1 min</option><option value="180" selected>3 min</option><option value="300">5 min</option><option value="600">10 min</option></select>
+<button class="pri" id="go">Start</button><span id="timer" role="timer" aria-live="off">3:00</span></div>
+<p><small>Announces halfway and the end aloud. Shortcuts: <kbd>Space</kbd> draw · <kbd>R</kbd> read · <kbd>T</kbd> timer · <kbd>P</kbd> palette.</small></p></section>
+<section aria-labelledby="h-log"><h2 id="h-log">4 · Session log</h2>
+<p class="sub">Everything you draw, play and finish is noted here, so you can copy it into your grant notes or practice journal.</p>
+<textarea id="log" readonly rows="7" aria-label="Session log" style="width:100%;font:inherit;color:var(--fg);background:var(--bg);border:2px solid var(--bd);border-radius:12px;padding:10px"></textarea>
+<div class="row"><input type="text" id="note" placeholder="Add a note (what worked, what to try next)…" aria-label="Add a note to the log" size="34"><button id="addnote">Add note</button><button id="copylog">Copy log</button><button id="clearlog">Clear</button></div>
+<p id="logst" aria-live="polite"><small></small></p></section>
+<p><small>Prototype v1.2. Your camera image never leaves your device.</small></p>
+
+<script>
+const $=id=>document.getElementById(id);
+const DECK=[
+["Body","Lead a movement with your elbow only. Let the rest of the body answer it.","Seated: lead with one elbow, or one shoulder."],
+["Body","Move as if the floor were warm, then as if it were water.","Seated: shift weight and arms as if the chair sits on warm sand, then water."],
+["Body","Find the smallest gesture that still feels like dancing. Repeat it ten times, growing a little each time.","Use only fingers and wrists."],
+["Body","Choose a body part you never lead with. Give it the main role for one minute.","Choose any part you can move comfortably, even your eyes or breath."],
+["Space","Draw a floor path with your whole body, then trace the same path with only your hands.","Trace the path in the air in front of you."],
+["Space","Dance in a space the size of a doorway. Everything must fit inside it.","Imagine the doorway at arm’s length."],
+["Space","Pick a corner of the room as your partner. Duet with it.","Duet with an object within reach."],
+["Time","Move in slow motion, then let one sudden accelerate break the slowness.","Same, with arms and torso."],
+["Time","Repeat one phrase, each time removing one beat. Stop when only a trace is left.","Same, with hands or head."],
+["Time","Hold a stillness until it becomes uncomfortable, then move for only three seconds.","Same; breathe in the stillness."],
+["Sound","Let the instrument lead for two minutes: move only when you hear a note, and answer with a different quality.","Answer each note with a breath or the smallest hand movement."],
+["Sound","Stay silent with the instrument. Make a sound only through movement: a slide, a stomp, a clap.","Use hands, voice or breath."],
+["Sound","Choose one note and stay on it. Change the movement, never the note.","Same, any body part."],
+["Structure","Make an opening, a middle and an ending in 90 seconds. Say each section’s name out loud.","Same, seated."],
+["Structure","Build a phrase of three moves: one you love, one you avoid, one you invent. Rearrange them.","Same, using any parts you choose."],
+["Structure","Imagine a stranger watching. What would they see first? Start there and end there.","Same, seated."],
+["Constraint","Dance a whole phrase without using your arms. Then only your arms.","Swap: without hands, then with only hands."],
+["Constraint","Every move must begin from your spine.","Begin from breath or the torso."],
+["Constraint","Use only one direction (forward, backward, up or down) for the entire piece.","Use only one direction with the upper body."],
+["Imagination","Dance a weather forecast: begin calm, let a storm arrive, end in the clearing after.","Same, any scale of movement."],
+["Imagination","Move like something the music is carrying: smoke, a flag, a heavy coat.","Same, upper body."],
+["Reflection","Record 30 seconds (audio or notes). What do you want to keep? Now dance only that.","Describe it aloud instead of moving first."]];
+let bag=[],cur=null;
+function draw(){if(!bag.length)bag=DECK.map((_,i)=>i).sort(()=>Math.random()-.5);cur=DECK[bag.pop()];
+$("cat").textContent=cur[0];$("ctext").textContent=cur[1];$("cvar").textContent=$("low").checked?cur[2]:"";logit("Card · "+cur[0]+": "+cur[1]);cardMode();if($("auto").checked)speak(cur[0]+". "+cur[1]+($("low").checked?" "+cur[2]:""))}
+function speak(t){try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch(e){}}
+$("draw").onclick=draw;$("read").onclick=()=>{if(cur)speak(cur[0]+". "+cur[1]+($("low").checked?" "+(cur[2]||""):""));};
+$("low").onchange=()=>{if(cur)$("cvar").textContent=$("low").checked?cur[2]:""};
+$("add").onclick=()=>{const v=$("mine").value.trim();if(v){DECK.push(["Yours",v,v]);$("mine").value="";bag=[];$("palout").firstChild.textContent="Added to the deck."}};
+// audio
+let ac,master,filt;const S={scale:"Pentatonic",root:57,inst:"Pad"};
+const scales={Pentatonic:[0,2,4,7,9],Dorian:[0,2,3,5,7,9,10],Hirajoshi:[0,2,3,7,8],Blues:[0,3,5,6,7,10],"Whole tone":[0,2,4,6,8,10]};
+const insts={Pad:{t:"sawtooth",a:.35,r:1.4},Pluck:{t:"triangle",a:.005,r:.7},Bell:{t:"sine",a:.002,r:2.2},Pulse:{t:"square",a:.01,r:.4}};
+const NN=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
+for(const k in scales)$("scale").add(new Option(k,k));for(const k in insts)$("inst").add(new Option(k,k));
+NN.forEach((n,i)=>$("root").add(new Option(n,i)));$("root").value=9;
+$("scale").onchange=e=>S.scale=e.target.value;$("inst").onchange=e=>S.inst=e.target.value;$("root").onchange=e=>{S.root=48+ +e.target.value;if(bedV.length)retune()};S.root=57;
+function init(){if(ac)return;ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.6;filt=ac.createBiquadFilter();filt.frequency.value=3500;
+const d=ac.createDelay();d.delayTime.value=.32;const f=ac.createGain();f.gain.value=.3;const w=ac.createGain();w.gain.value=.25;
+filt.connect(master);filt.connect(d);d.connect(f);f.connect(d);d.connect(w);w.connect(master);master.connect(ac.destination)}
+$("vol").oninput=e=>{init();master.gain.value=e.target.value/100};
+const deg=i=>{const s=scales[S.scale];return S.root+s[i%s.length]+12*Math.floor(i/s.length)};
+function snap(m){const s=scales[S.scale];let best=m,bd=99;for(let o=-12;o<=12;o+=12)for(const x of s){const c=Math.floor((m-S.root)/12)*12+S.root+x+o;if(Math.abs(c-m)<bd){bd=Math.abs(c-m);best=c}}return best}
+function play(m,v=.7,d=.5){init();ac.resume();const I=insts[S.inst],o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+o.type=I.t;o.frequency.value=440*Math.pow(2,(m-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.3,t+I.a);
+g.gain.exponentialRampToValueAtTime(.0001,t+I.a+d+I.r);o.connect(g);g.connect(filt);o.start(t);o.stop(t+I.a+d+I.r+.1);
+$("last").textContent="Last note: "+NN[m%12]+(Math.floor(m/12)-1)}
+$("pal").onclick=draw_palette;function draw_palette(){const ks=Object.keys(scales),is=Object.keys(insts);
+S.scale=ks[Math.random()*ks.length|0];S.inst=is[Math.random()*is.length|0];S.root=48+(Math.random()*12|0);
+$("scale").value=S.scale;$("inst").value=S.inst;$("root").value=S.root-48;if(bedV.length)retune();
+const m=`Palette: ${NN[S.root%12]} ${S.scale}, ${S.inst} sound.`;$("palout").firstChild.textContent=m;logit(m);speak(m)}
+// pad
+const pad=$("pad");for(let i=0;i<14;i++)pad.appendChild(document.createElement("div"));
+let last=-1,down=false;
+function padHit(e){const r=pad.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+const i=Math.min(13,Math.max(0,x*14|0));init();filt.frequency.value=300+Math.pow(1-Math.min(1,Math.max(0,y)),2)*6000;
+if(i!==last){last=i;play(deg(i),.8);const c=pad.children[i];c.classList.add("on");setTimeout(()=>c.classList.remove("on"),200)}}
+pad.onpointerdown=e=>{down=true;pad.setPointerCapture(e.pointerId);last=-1;padHit(e)};
+pad.onpointermove=e=>{if(down)padHit(e)};pad.onpointerup=()=>{down=false;last=-1};
+// keys
+const KEYS="asdfghjkl;";
+addEventListener("keydown",e=>{if(e.repeat||e.target.tagName==="INPUT"||e.target.tagName==="SELECT"||e.ctrlKey||e.metaKey)return;const k=e.key.toLowerCase();
+const i=KEYS.indexOf(k);if(i>=0){play(deg(i),.8);const c=pad.children[i];c.classList.add("on");setTimeout(()=>c.classList.remove("on"),200);return}
+if(k===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();draw()}else if(k==="r")$("read").click();else if(k==="t")$("go").click();else if(k==="p")draw_palette()});
+// midi
+$("midi").onclick=async()=>{try{const a=await navigator.requestMIDIAccess();let n=0;
+a.inputs.forEach(inp=>{n++;inp.onmidimessage=m=>{const[s,d1,d2]=m.data;if((s&240)===144&&d2>0)play(snap(d1),d2/127,.6)}});
+$("status").firstChild.textContent=n?`MIDI connected (${n} device${n>1?"s":""}). Notes snap to your chosen scale.`:"No MIDI device found. Plug in your keyboard and try again."}
+catch(e){$("status").firstChild.textContent="MIDI isn’t available in this browser (try Chrome or Edge)."}};
+// camera motion
+let stream,prev,run=false;const sm=document.createElement("canvas");sm.width=32;sm.height=24;const sx=sm.getContext("2d",{willReadFrequently:true});
+const cd=new Array(8).fill(0);
+const LOG=[];function logit(s){LOG.push(new Date().toLocaleTimeString()+" — "+s);$("log").value=LOG.join("\n")}
+$("addnote").onclick=()=>{const v=$("note").value.trim();if(v){logit("Note: "+v);$("note").value=""}};
+$("copylog").onclick=async()=>{try{await navigator.clipboard.writeText($("log").value);$("logst").firstChild.textContent="Copied."}catch(e){$("log").select();$("logst").firstChild.textContent="Select the text above and copy it."}};
+$("clearlog").onclick=()=>{LOG.length=0;$("log").value=""};
+const M={e:0,n:0,c:new Array(8).fill(0),yy:0,yc:0,last:""};
+setInterval(()=>{if(!run||!$("desc").checked||M.n<15)return;const a=M.e/M.n;let t;
+if(a<4)t="Stillness";else{const q=a<20?"Gentle":a<60?"Moderate":"Big, energetic";const L=M.c[0]+M.c[1]+M.c[2],R=M.c[5]+M.c[6]+M.c[7],Cn=M.c[3]+M.c[4];
+const side=L>R&&L>Cn?"on your left":R>L&&R>Cn?"on your right":"in the centre";const h=M.yc?M.yy/M.yc/24:.5;
+t=q+" movement, mostly "+side+", "+(h<.35?"high up":h>.65?"low":"at middle height")}
+speak(t);if(t!==M.last){logit("Movement: "+t);M.last=t}M.e=M.n=M.yy=M.yc=0;M.c.fill(0)},6000);
+$("camb").onclick=async()=>{if(run){run=false;stream.getTracks().forEach(t=>t.stop());$("camwrap").style.display="none";$("camb").textContent="Play with movement (webcam)";return}
+try{stream=await navigator.mediaDevices.getUserMedia({video:{width:320,height:240}});$("vid").srcObject=stream;await $("vid").play();
+$("camwrap").style.display="block";run=true;prev=null;$("camb").textContent="Stop webcam";init();ac.resume();
+$("status").firstChild.textContent="Move in front of the camera. Left to right plays low to high; higher movement is brighter.";loop()}
+catch(e){$("status").firstChild.textContent="Camera unavailable or permission declined. The pad, keys and MIDI still work."}};
+const octx=$("ov").getContext("2d");
+function loop(){if(!run)return;sx.drawImage($("vid"),0,0,32,24);const d=sx.getImageData(0,0,32,24).data;
+const th=(101-$("sens").value)*.9+8;
+if(prev){const col=new Array(8).fill(0),ys=new Array(8).fill(0);let tot=0;
+for(let y=0;y<24;y++)for(let x=0;x<32;x++){const p=(y*32+x)*4,df=Math.abs(d[p]-prev[p])+Math.abs(d[p+1]-prev[p+1])+Math.abs(d[p+2]-prev[p+2]);
+if(df>th*2){const c=7-(x>>2);col[c]++;ys[c]+=y;tot++}}
+const now=performance.now();octx.clearRect(0,0,320,240);
+for(let c=0;c<8;c++){octx.fillStyle=col[c]>6?"rgba(167,139,250,.55)":"rgba(255,255,255,.07)";octx.fillRect((7-c)*40,0,38,240);
+if(MODE==="inst"&&col[c]>6&&now-cd[c]>220){cd[c]=now;const my=ys[c]/col[c]/24,oct=my<.4?7:0;play(deg(c+oct*0+(my<.4?5:0)),Math.min(1,col[c]/30+.3),.4)}}
+M.e+=tot;M.n++;for(let c=0;c<8;c++){M.c[c]+=col[c];M.yy+=ys[c];M.yc+=col[c]}if(MODE==="bed"){energy+=(Math.min(1,tot/120)-energy)*.08;shapeBed(energy)}else if(MODE==="inst")filt.frequency.value=400+Math.min(1,tot/120)*5500}
+prev=new Uint8ClampedArray(d);requestAnimationFrame(loop)}
+// timer
+// sound modes
+let MODE="bed",snd=false,bedV=[],scoreT=null,energy=0;const sc={d:5,dens:.5,n:0,t:480};
+const MODEINFO={bed:"Bed: a soft drone plays. Move more and it opens up and grows; stay still and it settles.",inst:"Instrument: nothing plays until you move. Your movement plays the notes.",score:"Score: the sound plays on its own, with its own changes. Dance to it; you don’t control it."};
+const MN={bed:"Bed",inst:"Instrument",score:"Score"};
+function startBed(){init();ac.resume();if(bedV.length)return;
+[[-12,"sine",.14],[-5,"triangle",.08],[0,"sawtooth",.01],[7,"sine",.03]].forEach(([o,t,g])=>{const os=ac.createOscillator(),gn=ac.createGain();os.type=t;os.detune.value=(Math.random()-.5)*14;gn.gain.value=0;gn.gain.setTargetAtTime(g,ac.currentTime,.8);os.connect(gn);gn.connect(filt);os.start();bedV.push({os,gn,o})});retune()}
+function retune(){bedV.forEach(v=>v.os.frequency.setTargetAtTime(440*Math.pow(2,(S.root+v.o-69)/12),ac.currentTime,.3))}
+function stopBed(){const t=ac.currentTime;bedV.forEach(v=>{v.gn.gain.setTargetAtTime(0,t,.4);v.os.stop(t+2.5)});bedV=[]}
+function shapeBed(e){if(bedV.length<4)return;const t=ac.currentTime;bedV[1].gn.gain.setTargetAtTime(.08+e*.05,t,.3);bedV[2].gn.gain.setTargetAtTime(.01+e*.12,t,.3);bedV[3].gn.gain.setTargetAtTime(.03+e*.12,t,.3);filt.frequency.setTargetAtTime(350+e*5000,t,.2)}
+function scoreTick(){if(!snd||MODE!=="score")return;sc.n++;if(sc.n%24===0){sc.dens=.25+Math.random()*.6;sc.d=3+(Math.random()*8|0);sc.t=[420,480,600][Math.random()*3|0]}
+if(Math.random()<sc.dens){sc.d=Math.max(0,Math.min(13,sc.d+(Math.random()*5|0)-2));play(deg(sc.d),.45,.5)}
+scoreT=setTimeout(scoreTick,sc.t)}
+function applyMode(){clearTimeout(scoreT);scoreT=null;
+if(snd&&MODE!=="inst"){startBed();if(MODE==="score"){shapeBed(.15)}else shapeBed(energy);if(MODE==="score")scoreTick()}else if(bedV.length)stopBed();
+$("modeinfo").firstChild.textContent=MODEINFO[MODE]+(snd||MODE==="inst"?"":" Press Start sound.");
+$("snd").textContent=snd?"Stop sound":"Start sound";$("snd").style.display=MODE==="inst"?"none":""}
+$("mode").onchange=e=>{MODE=e.target.value;logit("Mode: "+MN[MODE]);applyMode()};
+$("snd").onclick=()=>{snd=!snd;applyMode()};
+function cardMode(){const t=cur[1];let m=null;
+if(/Let the instrument lead|music is carrying|weather forecast/.test(t))m="score";else if(/sound only through movement/.test(t))m="inst";else if(/one note and stay/.test(t))m="bed";
+$("cmode").textContent=m?"Suggested mode: "+MN[m]:"";
+if(m&&$("cardmode").checked){MODE=m;$("mode").value=m;logit("Mode: "+MN[m]+" (set by card)");applyMode()}}
+applyMode();
+let tid=null,left=0,tot=0;const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+$("go").onclick=()=>{if(tid){clearInterval(tid);tid=null;$("go").textContent="Start";$("timer").textContent=fmt(+$("dur").value);return}
+tot=left=+$("dur").value;$("go").textContent="Stop";speak("Begin.");$("timer").textContent=fmt(left);
+tid=setInterval(()=>{left--;$("timer").textContent=fmt(left);if(left===Math.floor(tot/2))speak("Halfway.");
+if(left===10&&tot>30)speak("Ten seconds.");if(left<=0){clearInterval(tid);tid=null;$("go").textContent="Start";speak("Time. Take a breath and notice what you made.");logit("Timer finished ("+fmt(tot)+")");try{play(deg(7),.8,1)}catch(e){}}},1000)};
+$("dur").onchange=()=>{if(!tid)$("timer").textContent=fmt(+$("dur").value)};
+</script></main></body></html>

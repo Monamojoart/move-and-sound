@@ -1,0 +1,73 @@
+# Move & Sound
+
+An interactive card game for dancers. Draw a card, get a movement idea, and play the sound with your body through a camera.
+
+By Elisabete Almeida (Mona Mojo), Electroacoustic Studies, Concordia University, Montréal. Independent study with Norah Lorway, December 2026.
+
+## Who it is for
+
+Dancers and emerging artists who have no studio, no team and no instrument. It is also designed with low mobility and visual impairment in mind.
+
+## How to run the web version
+
+1. Download `index.html` from this page and open it in Chrome or Edge.
+2. Press **Draw a card**, or the space bar.
+3. Choose a sound mode: Bed, Instrument or Score.
+4. Press **Play with movement (webcam)** and dance. You can also use touch, the keyboard or a MIDI keyboard.
+5. Set the timer, and keep notes in the session log.
+
+The camera image stays on your device.
+
+## How to run the Max/MSP patch
+
+The full patch folder is shared privately with my teacher by email. It is not public because the card system comes from a patron-only post by Federico Foderaro.
+
+1. Unzip the whole folder and connect to the internet. The body tracking loads from the web.
+2. Open `365presentation_.maxpat` in Max 9 and allow the camera.
+3. Click the speaker icon to turn the sound on.
+4. Press the space bar to turn the card system on or off, then click **draw a card**.
+5. Stand back so the camera sees your whole body. Reach with your left or right hand to turn a sound on or off.
+
+Recordings by other artists are not in the shared folder, so a few cards play no sound.
+
+## Versions
+
+- **Max/MSP patch:** movement cards, body tracking and sounds. Adapted from existing patches, credited below.
+- **Web version:** this page. Directed by Elisabete Almeida, with code written by Claude AI.
+- **Unity version:** a clearer, more appealing layout by Antoine McNabb.
+
+## Development process
+
+1. **Winter 2026, first patch.** I made the first Max/MSP version for EAST 365 (Project #3, March 2026) and studied how pose tracking, cards and triggers talk to each other.
+2. **Finding the gestures.** I did a simple hand wave, wrote down the numbers I saw in the objects, and used them to set the trigger for each sound.
+3. **Trial and error.** The pirouette was impossible to track. Clear, precise gestures worked best.
+4. **Fall 2026, web version.** I directed a browser version built with Claude AI, then added a session log and a mode that describes your movement aloud.
+5. **Fall 2026, Unity version.** Antoine McNabb made a clearer layout and showed me how to work in Unity.
+
+**New since EAST 365:** the web version, the Unity version and the accessibility features. The Max/MSP patch is the starting point, and it was already submitted for that course.
+
+## My role
+
+Producer, composer and director. I came up with the idea, wrote all the movement cards, composed music for the game, connected sounds to cards and gestures, and learned to work lightly with code.
+
+## Credits
+
+| Who | What they contributed |
+| --- | --- |
+| Elisabete Almeida (Mona Mojo) | Concept, production, direction, composition, piano, all the movement cards (Max and web versions) |
+| Antoine McNabb | Unity layout and Unity teaching |
+| Federico Foderaro | Card system in Max, from his patron-only post [Getting Unstuck with Oblique Strategies Cards](https://www.patreon.com/posts/getting-unstuck-150583650) |
+| Teresa Connors | Camera trigger code in Max |
+| lysdexic-audio | [jweb-pose-landmarker](https://github.com/lysdexic-audio/jweb-pose-landmarker), body tracking patch for Max |
+| Rob Ramirez | [jweb-mediapipe](https://github.com/robtherich/jweb-mediapipe), the example that inspired the body tracking patch |
+| Lintang Wisesa | [MediaPipe in JavaScript](https://github.com/LintangWisesa/MediaPipe-in-JavaScript), credited inside the body tracking patch |
+| Google | MediaPipe body tracking technology |
+| Brian Eno and Peter Schmidt | Oblique Strategies (1975), the card deck that inspired the idea |
+| Claude AI (Anthropic) | Code for the web version, and help drafting this text |
+
+### Music and sounds in the Max/MSP patch
+
+- **My course compositions:** EAST365_01ambientsong and EAST365_AMBIENT3. I also played the piano on piano_L1 and piano_l3.
+- **Album recording with my collaborators:** "song#1 album", with Holland and Caleb (not in the shared folder)
+- **Recordings by other artists, not my work and not in the shared folder:** "Interplay" and "Empathy" (Bill Evans), "That's How I Feel" (Jiro Inagaki & Soul Media), "Youbati" (Boulila)
+- **Other sounds:** gion and kitsune from the Aeoner sounds by [airhaert](https://linktr.ee/airhaert), and cello-f2, which comes with Max
