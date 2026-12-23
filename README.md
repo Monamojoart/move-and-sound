@@ -34,6 +34,7 @@ Recordings by other artists are not in the shared folder, so a few cards play no
 
 - **Max/MSP patch:** movement cards, body tracking and sounds. Adapted from existing patches, credited below.
 - **Web version:** this page. Directed by Elisabete Almeida, with code written by Claude AI.
+- **Dance Cards:** my own concept, where dance and movement make the music. Based on my earlier patches and prototypes, and built with Claude AI. It works in a browser and in Max. Files: [`dance-cards` folder](https://github.com/Monamojoart/move-and-sound-max-patch/tree/main/dance-cards) (private, for assessment).
 - **Unity version:** easier to share, more visual and more interactive. Directed by Elisabete Almeida, with visuals and interaction by Antoine McNabb. Files: [`unity` folder](https://github.com/Monamojoart/move-and-sound-max-patch/tree/main/unity) (private, for assessment).
 
 ## Development process
@@ -42,16 +43,17 @@ Recordings by other artists are not in the shared folder, so a few cards play no
 2. **Finding the gestures.** I did a simple hand wave, wrote down the numbers I saw in the objects, and used them to set the trigger for each sound.
 3. **Trial and error.** The pirouette was impossible to track. Clear, precise gestures worked best.
 4. **Fall 2026, web version.** I directed a browser version built with Claude AI, then added a session log and a mode that describes your movement aloud.
-5. **Fall 2026, Unity version.** I wanted the game to be easy to share, more visually appealing and more interactive. Antoine McNabb and I met about every two weeks and stayed in direct contact. I directed the game and gave him my material. He built the visuals and interaction, and taught me Unity along the way.
+5. **Fall 2026, Dance Cards.** I took what I learned from the earlier patches and prototypes and made a new version with Claude AI, where the dancer's movement plays the chords.
+6. **Fall 2026, Unity version.** I wanted the game to be easy to share, more visually appealing and more interactive. Antoine McNabb and I met about every two weeks and stayed in direct contact. I directed the game and gave him my material. He built the visuals and interaction, and taught me Unity along the way.
 
-**New since EAST 365:** the web version, the Unity version and the accessibility features. The Max/MSP patch is the starting point, and it was already submitted for that course.
+**New since EAST 365:** the web version, Dance Cards, the Unity version and the accessibility features. The Max/MSP patch is the starting point, and it was already submitted for that course.
 
 ## What I did
 
 I am the producer, composer and director of this project.
 
 - **Idea:** the video game was my idea: a card game that gives dancers a movement idea and lets the body play the sound
-- **Cards:** I wrote all the movement cards, for the Max and web versions
+- **Cards:** I wrote all the movement cards, for every version
 - **Music:** I composed the ambient pieces and played the piano recordings
 - **Sound and gesture:** I tested movements, read the tracking numbers, and connected sounds to the cards and hands
 - **Direction:** I directed how the game should look and feel, and gave Antoine the material that the Unity version is based on
@@ -66,7 +68,7 @@ I was helped throughout this project, and I did not build it alone.
 - **Teresa Connors**, my teacher, made the camera trigger code
 - **Federico Foderaro** made the card system that I adapted
 - **lysdexic-audio, Rob Ramirez and Lintang Wisesa** made the body tracking examples behind the patch
-- **Claude AI** wrote the code for the web version and helped me draft this documentation
+- **Claude AI** wrote the code for the web version, helped me build Dance Cards, and helped me draft this documentation
 
 ## My take on this project
 
@@ -86,7 +88,7 @@ I also want more people to be able to create, including dancers with no studio, 
 
 | Who | What they contributed |
 | --- | --- |
-| Elisabete Almeida (Mona Mojo) | Video game idea, production, direction, composition, piano, all the movement cards |
+| Elisabete Almeida (Mona Mojo) | Video game idea, Dance Cards concept, production, direction, composition, piano, all the movement cards |
 | Antoine McNabb | Visuals and interaction for the Unity version, and Unity teaching |
 | Federico Foderaro | Card system in Max, from his patron-only post [Getting Unstuck with Oblique Strategies Cards](https://www.patreon.com/posts/getting-unstuck-150583650) |
 | Teresa Connors | Camera trigger code in Max |
