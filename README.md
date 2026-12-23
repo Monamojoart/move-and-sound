@@ -20,9 +20,9 @@ The camera image stays on your device.
 
 ## How to run the Max/MSP patch
 
-The full patch folder is shared privately with my teacher by email. It is not public because the card system comes from a patron-only post by Federico Foderaro.
+All the patch files are in an open folder here: [move-and-sound-max-patch](https://github.com/Monamojoart/move-and-sound-max-patch). That page is private and shared with my teacher, because the card system comes from a patron-only post by Federico Foderaro.
 
-1. Unzip the whole folder and connect to the internet. The body tracking loads from the web.
+1. Download the whole folder, keep the files together, and connect to the internet. The body tracking loads from the web.
 2. Open `365presentation_.maxpat` in Max 9 and allow the camera.
 3. Click the speaker icon to turn the sound on.
 4. Press the space bar to turn the card system on or off, then click **draw a card**.
