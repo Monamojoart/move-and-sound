@@ -34,7 +34,7 @@ Recordings by other artists are not in the shared folder, so a few cards play no
 
 - **Max/MSP patch:** movement cards, body tracking and sounds. Adapted from existing patches, credited below.
 - **Web version:** this page. Directed by Elisabete Almeida, with code written by Claude AI.
-- **Unity version:** a clearer, more appealing layout by Antoine McNabb.
+- **Unity version:** easier to share, more visual and more interactive. Directed by Elisabete Almeida, with visuals and interaction by Antoine McNabb.
 
 ## Development process
 
@@ -42,7 +42,7 @@ Recordings by other artists are not in the shared folder, so a few cards play no
 2. **Finding the gestures.** I did a simple hand wave, wrote down the numbers I saw in the objects, and used them to set the trigger for each sound.
 3. **Trial and error.** The pirouette was impossible to track. Clear, precise gestures worked best.
 4. **Fall 2026, web version.** I directed a browser version built with Claude AI, then added a session log and a mode that describes your movement aloud.
-5. **Fall 2026, Unity version.** Antoine McNabb made a clearer layout and showed me how to work in Unity.
+5. **Fall 2026, Unity version.** I wanted the game to be easy to share, more visually appealing and more interactive. Antoine McNabb and I met about every two weeks and stayed in direct contact. I directed the game and gave him my material. He built the visuals and interaction, and taught me Unity along the way.
 
 **New since EAST 365:** the web version, the Unity version and the accessibility features. The Max/MSP patch is the starting point, and it was already submitted for that course.
 
@@ -50,18 +50,18 @@ Recordings by other artists are not in the shared folder, so a few cards play no
 
 I am the producer, composer and director of this project.
 
-- **Idea:** a card game that gives dancers a movement idea and lets the body play the sound
+- **Idea:** the video game was my idea: a card game that gives dancers a movement idea and lets the body play the sound
 - **Cards:** I wrote all the movement cards, for the Max and web versions
 - **Music:** I composed the ambient pieces and played the piano recordings
 - **Sound and gesture:** I tested movements, read the tracking numbers, and connected sounds to the cards and hands
-- **Direction:** I decided what the web version should do and who it is for
-- **Learning:** I am new to code. I learned how the Max patch works, the basics of Unity, and how to build with Claude AI
+- **Direction:** I directed how the game should look and feel, and gave Antoine the material that the Unity version is based on
+- **Learning:** I am new to code and did not know Unity before. I met with Antoine about every two weeks to learn how to use my basic coding skills in it. I also learned how the Max patch works and how to build with Claude AI
 
 ## Help I received
 
 I was helped throughout this project, and I did not build it alone.
 
-- **Antoine McNabb** made the Unity layout, taught me how to use Unity, and explained the project in voice notes
+- **Antoine McNabb** teaches in a video game course at a college in Montréal. He encouraged me to use Unity and taught me how it works. He made the visuals and the interactive part of the Unity version, based on the material I gave him, and explained the project in voice notes
 - **Norah Lorway** supervised this independent study
 - **Teresa Connors**, my teacher, made the camera trigger code
 - **Federico Foderaro** made the card system that I adapted
@@ -86,8 +86,8 @@ I also want more people to be able to create, including dancers with no studio, 
 
 | Who | What they contributed |
 | --- | --- |
-| Elisabete Almeida (Mona Mojo) | Concept, production, direction, composition, piano, all the movement cards (Max and web versions) |
-| Antoine McNabb | Unity layout and Unity teaching |
+| Elisabete Almeida (Mona Mojo) | Video game idea, production, direction, composition, piano, all the movement cards |
+| Antoine McNabb | Visuals and interaction for the Unity version, and Unity teaching |
 | Federico Foderaro | Card system in Max, from his patron-only post [Getting Unstuck with Oblique Strategies Cards](https://www.patreon.com/posts/getting-unstuck-150583650) |
 | Teresa Connors | Camera trigger code in Max |
 | lysdexic-audio | [jweb-pose-landmarker](https://github.com/lysdexic-audio/jweb-pose-landmarker), body tracking patch for Max |
