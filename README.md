@@ -34,7 +34,7 @@ Recordings by other artists are not in the shared folder, so a few cards play no
 
 - **Max/MSP patch:** movement cards, body tracking and sounds. Adapted from existing patches, credited below.
 - **Web version:** this page. Directed by Elisabete Almeida, with code written by Claude AI.
-- **Unity version:** easier to share, more visual and more interactive. Directed by Elisabete Almeida, with visuals and interaction by Antoine McNabb.
+- **Unity version:** easier to share, more visual and more interactive. Directed by Elisabete Almeida, with visuals and interaction by Antoine McNabb. Files: [`unity` folder](https://github.com/Monamojoart/move-and-sound-max-patch/tree/main/unity) (private, for assessment).
 
 ## Development process
 
