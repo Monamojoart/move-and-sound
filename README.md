@@ -1,8 +1,8 @@
-# Move & Sound
+# EAST 471 – Movement and Sound
 
 An interactive card game for dancers. Draw a card, get a movement idea, and play the sound with your body through a camera.
 
-By Elisabete Almeida (Mona Mojo), Electroacoustic Studies, Concordia University, Montréal. Independent study with Norah Lorway, December 2026.
+By Elisabete Almeida (Mona Mojo), Electroacoustic Studies, Concordia University, Montréal. EAST 471, Independent Study, supervised by Norah Lorway. December 2026.
 
 ## Who it is for
 
