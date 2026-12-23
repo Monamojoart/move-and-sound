@@ -46,9 +46,41 @@ Recordings by other artists are not in the shared folder, so a few cards play no
 
 **New since EAST 365:** the web version, the Unity version and the accessibility features. The Max/MSP patch is the starting point, and it was already submitted for that course.
 
-## My role
+## What I did
 
-Producer, composer and director. I came up with the idea, wrote all the movement cards, composed music for the game, connected sounds to cards and gestures, and learned to work lightly with code.
+I am the producer, composer and director of this project.
+
+- **Idea:** a card game that gives dancers a movement idea and lets the body play the sound
+- **Cards:** I wrote all the movement cards, for the Max and web versions
+- **Music:** I composed the ambient pieces and played the piano recordings
+- **Sound and gesture:** I tested movements, read the tracking numbers, and connected sounds to the cards and hands
+- **Direction:** I decided what the web version should do and who it is for
+- **Learning:** I am new to code. I learned how the Max patch works, the basics of Unity, and how to build with Claude AI
+
+## Help I received
+
+I was helped throughout this project, and I did not build it alone.
+
+- **Antoine McNabb** made the Unity layout, taught me how to use Unity, and explained the project in voice notes
+- **Norah Lorway** supervised this independent study
+- **Teresa Connors**, my teacher, made the camera trigger code
+- **Federico Foderaro** made the card system that I adapted
+- **lysdexic-audio, Rob Ramirez and Lintang Wisesa** made the body tracking examples behind the patch
+- **Claude AI** wrote the code for the web version and helped me draft this documentation
+
+## My take on this project
+
+For me, the body is part of the musical instrument. I wanted a composition that can grow from a simple hand swipe.
+
+The cards bring surprise. They give the dancer an artistic direction, but nobody knows what comes next. I like that balance between control and chance.
+
+Working with the camera also changed how I move. My big acrobatic movements were hard for it to read, so I had to become smaller and more precise in some moments. The technology became a partner in the choreography.
+
+I also want more people to be able to create, including dancers with no studio, people with low mobility and people with a visual impairment.
+
+**Inspirations:** Brian Eno and Peter Schmidt's *Oblique Strategies*, James Thierrée's *La Symphonie du Hanneton*, and Stephen Wangh's *An Acrobat of the Heart*, inspired by the work of Jerzy Grotowski.
+
+**Next:** more cards, more responsive sound, and tracking more than one dancer.
 
 ## Credits
 
